@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>LUMIÈRE | Admin Portal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&family=Playfair+Display:wght@100..900&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#000000",
+                        "secondary": "#775a19",
+                        "surface-container-high": "#eae8e4",
+                        "tertiary-container": "#1d1b16",
+                        "surface-tint": "#5f5e5e",
+                        "primary-fixed": "#e5e2e1",
+                        "secondary-fixed-dim": "#e9c176",
+                        "surface": "#fcf9f5",
+                        "on-primary-fixed-variant": "#474746",
+                        "inverse-surface": "#31302e",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f6f3ef",
+                        "on-secondary-container": "#785a1a",
+                        "on-surface": "#1c1c1a",
+                        "surface-container": "#f0ede9",
+                        "inverse-primary": "#c8c6c5",
+                        "on-primary-container": "#858383",
+                        "outline": "#747878",
+                        "on-primary": "#ffffff",
+                        "primary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#cbc6bd",
+                        "on-tertiary-fixed-variant": "#494640",
+                        "surface-bright": "#fcf9f5",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "primary-container": "#1c1b1b",
+                        "surface-container-highest": "#e5e2de",
+                        "surface-dim": "#dcdad6",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f3f0ec",
+                        "on-tertiary-fixed": "#1d1b16",
+                        "on-surface-variant": "#444748",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffdea5",
+                        "on-background": "#1c1c1a",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "surface-variant": "#e5e2de",
+                        "on-tertiary-container": "#87837c",
+                        "background": "#fcf9f5",
+                        "secondary-container": "#fed488",
+                        "outline-variant": "#c4c7c7",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-secondary-fixed": "#261900",
+                        "tertiary-fixed": "#e7e2d9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "container-max": "1440px",
+                        "2xl": "80px",
+                        "xl": "48px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Noto Sans"],
+                        "label-md": ["Noto Sans"],
+                        "headline-sm": ["Playfair Display"],
+                        "body-lg": ["Noto Sans"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "label-sm": ["Noto Sans"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fcf9f5;
+            color: #1c1c1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+        }
+
+        .stat-card-shadow {
+            box-shadow: 0px 4px 20px rgba(26, 26, 26, 0.05);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f6f3ef;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c5a059;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md overflow-hidden">
+    <div class="flex h-screen w-full">
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+            <!-- TopNavBar -->
+            <header
+                class="fixed top-0 left-0 right-0 md:relative z-50 bg-surface/70 backdrop-blur-md border-b border-surface-variant flex justify-between items-center px-lg md:px-2xl py-md w-full">
+                <div class="flex items-center gap-lg">
+                    <div class="relative hidden md:block">
+                        <span
+                            class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                        <input
+                            class="bg-surface-container-low border-none rounded-lg pr-10 pl-4 py-2 w-64 focus:ring-1 focus:ring-secondary text-label-md"
+                            placeholder="Search orders, products..." type="text" />
+                    </div>
+                    <button class="md:hidden">
+                        <span class="material-symbols-outlined text-primary">menu</span>
+                    </button>
+                </div>
+                <div class="flex items-center gap-md">
+                    <div class="flex items-center gap-sm px-md py-sm rounded-full bg-surface-container-highest">
+                        <span class="material-symbols-outlined text-secondary"
+                            style="font-variation-settings: 'FILL' 1;">notifications</span>
+                        <span class="w-2 h-2 bg-error rounded-full -mr-2 mb-2"></span>
+                    </div>
+                    <div class="flex items-center gap-sm">
+                        <div class="text-left rtl:text-right">
+                            <p class="font-label-md text-label-md text-primary">Admin User</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">Luxury Suite</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-cover bg-center border border-secondary"
+                            data-alt="A professional studio headshot of a luxury boutique manager, dressed in a sophisticated black suit, against a soft ivory background. The lighting is editorial and soft, emphasizing a high-end, professional persona consistent with the brand's minimalist aesthetic."
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAaklAIn1k3LQ4cUGn1YdEZe8OHffvYu08NEDye2P_vz6TLKcG94GLUQRu8uZVAederhQiMz9_pK0o_kg1wqTXOPwd_oKhI3vQUh9hY5fdB0jfS7lEH2DsT7W-N7133SlDI5DGBOXjAqFIoc-NwcqooqDn_FqRe3_YRhGMAm-aEjzDvY6igtVfGJQQr3SSofw2dbEIDiCCKrhsFKlQLwH6fe-WtcmjPZFvS0jGJZ8wZOWVArR4v_fOYTA')">
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Dashboard Content -->
+            <div class="p-lg md:p-2xl space-y-xl mt-16 md:mt-0">
+                <!-- Header Section -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-md">
+                    <div>
+                        <h1 class="font-display-lg text-headline-md md:text-display-lg text-primary tracking-tighter">
+                            Dashboard</h1>
+                        <p class="text-on-surface-variant font-body-md mt-1">Overview of your luxury handbag collection
+                            and performance.</p>
+                    </div>
+                    <button
+                        class="bg-primary text-on-primary font-label-md px-xl py-md rounded-lg flex items-center gap-sm hover:bg-secondary transition-all active:scale-95">
+                        <span class="material-symbols-outlined">add</span>
+                        Add New Product
+                    </button>
+                </div>
+                <!-- Stat Cards Bento Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+                    <!-- Revenue Card -->
+                    <div
+                        class="glass-card stat-card-shadow p-xl rounded-xl border-r-4 border-r-secondary flex flex-col justify-between h-40">
+                        <div class="flex justify-between items-start">
+                            <span class="text-on-surface-variant font-label-md uppercase tracking-wider">Revenue</span>
+                            <span class="material-symbols-outlined text-secondary"
+                                style="font-variation-settings: 'FILL' 1;">payments</span>
+                        </div>
+                        <div>
+                            <div class="text-headline-md font-headline-md text-primary">$128,450</div>
+                            <div class="text-label-sm text-secondary flex items-center gap-1 mt-1">
+                                <span class="material-symbols-outlined text-sm">trending_up</span>
+                                +12.5% from last month
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Total Orders Card -->
+                    <div
+                        class="glass-card stat-card-shadow p-xl rounded-xl border-r-4 border-r-primary flex flex-col justify-between h-40">
+                        <div class="flex justify-between items-start">
+                            <span class="text-on-surface-variant font-label-md uppercase tracking-wider">Total
+                                Orders</span>
+                            <span class="material-symbols-outlined text-primary"
+                                style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+                        </div>
+                        <div>
+                            <div class="text-headline-md font-headline-md text-primary">842</div>
+                            <div class="text-label-sm text-on-surface-variant flex items-center gap-1 mt-1">
+                                <span class="material-symbols-outlined text-sm">history</span>
+                                48 in the last 24h
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pending Orders Card -->
+                    <div
+                        class="glass-card stat-card-shadow p-xl rounded-xl border-r-4 border-r-error flex flex-col justify-between h-40">
+                        <div class="flex justify-between items-start">
+                            <span class="text-on-surface-variant font-label-md uppercase tracking-wider">Pending</span>
+                            <span class="material-symbols-outlined text-error"
+                                style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+                        </div>
+                        <div>
+                            <div class="text-headline-md font-headline-md text-primary">14</div>
+                            <div class="text-label-sm text-error flex items-center gap-1 mt-1">
+                                <span class="material-symbols-outlined text-sm">priority_high</span>
+                                Requires immediate action
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Total Products Card -->
+                    <div
+                        class="glass-card stat-card-shadow p-xl rounded-xl border-r-4 border-r-outline flex flex-col justify-between h-40">
+                        <div class="flex justify-between items-start">
+                            <span class="text-on-surface-variant font-label-md uppercase tracking-wider">Total
+                                Products</span>
+                            <span class="material-symbols-outlined text-on-surface-variant"
+                                style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                        </div>
+                        <div>
+                            <div class="text-headline-md font-headline-md text-primary">156</div>
+                            <div class="text-label-sm text-on-surface-variant flex items-center gap-1 mt-1">
+                                <span class="material-symbols-outlined text-sm">check_circle</span>
+                                98% in stock
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Recent Orders Table Section -->
+                <div class="glass-card rounded-xl overflow-hidden stat-card-shadow">
+                    <div class="px-xl py-lg border-b border-surface-variant flex justify-between items-center">
+                        <h2 class="font-headline-sm text-headline-sm text-primary">Recent Orders</h2>
+                        <button class="text-secondary font-label-md flex items-center gap-sm hover:underline">
+                            View All Orders
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right">
+                            <thead>
+                                <tr class="bg-surface-container-low">
+                                    <th
+                                        class="px-xl py-md font-label-sm text-on-surface-variant uppercase tracking-widest text-right">
+                                        Order ID</th>
+                                    <th
+                                        class="px-xl py-md font-label-sm text-on-surface-variant uppercase tracking-widest text-right">
+                                        Product</th>
+                                    <th
+                                        class="px-xl py-md font-label-sm text-on-surface-variant uppercase tracking-widest text-right">
+                                        Customer</th>
+                                    <th
+                                        class="px-xl py-md font-label-sm text-on-surface-variant uppercase tracking-widest text-right">
+                                        Date</th>
+                                    <th
+                                        class="px-xl py-md font-label-sm text-on-surface-variant uppercase tracking-widest text-right">
+                                        Status</th>
+                                    <th
+                                        class="px-xl py-md font-label-sm text-on-surface-variant uppercase tracking-widest text-left">
+                                        Price</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-surface-variant">
+                                <!-- Order Row 1 -->
+                                <tr class="hover:bg-surface-container transition-colors group">
+                                    <td class="px-xl py-lg font-label-md text-primary">#ORD-90231</td>
+                                    <td class="px-xl py-lg">
+                                        <div class="flex items-center gap-md">
+                                            <div class="w-12 h-15 bg-cover bg-center rounded bg-surface-container-highest"
+                                                data-alt="A high-end luxury leather handbag in a deep charcoal grey, featuring fine gold hardware and a structured silhouette. Photographed in a studio with soft, diffused top-down lighting on an ivory pedestal."
+                                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCZGMOhyluT7b9HsRmhZz0N7LcrM1i4cabcrHXgcJjlv08gbS0mDtUBH-gg-dP8g9DPa0gTQpbpCu-egwmrAnM6OHSKDrqFzpCaJFl8N_aAud3MRSpfvhZGT0rQ_eHWkgL5twwFsWoJNjW9HgeG3ScM8y24ZChWiq1Hjne8xiybIpdYLOpUpkMcx3rzu9J2nEIGXWu-VfMkL4BqeL2qhGE0W0FEU-0yASL3aIpppd9PODIFvHAeMmUxJw')">
+                                            </div>
+                                            <div>
+                                                <p class="font-label-md text-primary">Midnight Croc Satchel</p>
+                                                <p class="font-label-sm text-on-surface-variant">Heritage Collection</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-xl py-lg">
+                                        <p class="font-label-md text-primary">Fatima Al-Sayed</p>
+                                        <p class="font-label-sm text-on-surface-variant">fatima.s@example.ae</p>
+                                    </td>
+                                    <td class="px-xl py-lg font-label-sm text-on-surface-variant">Oct 24, 2023</td>
+                                    <td class="px-xl py-lg">
+                                        <span
+                                            class="px-sm py-xs rounded bg-secondary-container text-on-secondary-container font-label-sm flex items-center gap-1 w-fit">
+                                            <span class="w-1.5 h-1.5 bg-secondary rounded-full"></span>
+                                            Completed
+                                        </span>
+                                    </td>
+                                    <td class="px-xl py-lg font-label-md text-secondary text-left">$2,450.00</td>
+                                </tr>
+                                <!-- Order Row 2 -->
+                                <tr class="hover:bg-surface-container transition-colors group">
+                                    <td class="px-xl py-lg font-label-md text-primary">#ORD-90230</td>
+                                    <td class="px-xl py-lg">
+                                        <div class="flex items-center gap-md">
+                                            <div class="w-12 h-15 bg-cover bg-center rounded bg-surface-container-highest"
+                                                data-alt="A minimalist ivory leather clutch with a distinctive gold geometric clasp. The lighting is warm and directional, casting subtle shadows that highlight the premium texture of the leather."
+                                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuABfMJquBsdfEQ1yH9gpWF2L4lmyg3wPzRN5L2TXGNaBMfy3AWnCPMpjDOeCWYqZoJUa21s6H35lQgim1rGhUKtbwnztnT_aRlbNkQl4Qvcqrm07fWY3GbQ-64W9FX4CxIrilQv6MZUKd_9w5Iutz0SNJY0uHGmeFLypdI8WkFVcCWkQ60BIWN7nGQsRCpyzFlV2kwkODwQMPtIIuU6oezTPwjUbRBxfJ07SYfoT7_OPC9UqaIa3zQnjQ')">
+                                            </div>
+                                            <div>
+                                                <p class="font-label-md text-primary">Ivory Prism Clutch</p>
+                                                <p class="font-label-sm text-on-surface-variant">Bespoke Line</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-xl py-lg">
+                                        <p class="font-label-md text-primary">Yousef Al-Khouri</p>
+                                        <p class="font-label-sm text-on-surface-variant">yousef.k@example.com</p>
+                                    </td>
+                                    <td class="px-xl py-lg font-label-sm text-on-surface-variant">Oct 23, 2023</td>
+                                    <td class="px-xl py-lg">
+                                        <span
+                                            class="px-sm py-xs rounded bg-error-container text-on-error-container font-label-sm flex items-center gap-1 w-fit">
+                                            <span class="w-1.5 h-1.5 bg-error rounded-full"></span>
+                                            Pending
+                                        </span>
+                                    </td>
+                                    <td class="px-xl py-lg font-label-md text-secondary text-left">$1,200.00</td>
+                                </tr>
+                                <!-- Order Row 3 -->
+                                <tr class="hover:bg-surface-container transition-colors group">
+                                    <td class="px-xl py-lg font-label-md text-primary">#ORD-90229</td>
+                                    <td class="px-xl py-lg">
+                                        <div class="flex items-center gap-md">
+                                            <div class="w-12 h-15 bg-cover bg-center rounded bg-surface-container-highest"
+                                                data-alt="A limited edition gold-toned metallic handbag with an intricate laser-cut pattern. The bag is shown in high-contrast lighting to accentuate the metallic sheen and the complex artisanal detail."
+                                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCkeEIsH44saaO-Lp0XZ0fVHr0A4ZX3H1PWEhzmoax_2IH5Lyfp0kJkYQBDWQt7DmHeNcXGWnlnMHeQ-mZxwn6t0BbJpbRTWDi68TaeQ9mjD10ynmHsPgFHD6dg793BrjcStx5sn6csxMh5e-HrAOACaRHpYHLCPtaG_X7MJGSA1VdFXiD0i-uT3aG9gPlltAIlHeBVbw4h4uPZRteBIaJY6DhqzKuglSKR0qY3PevFnE0FFu33-8xnqA')">
+                                            </div>
+                                            <div>
+                                                <p class="font-label-md text-primary">Gilded Aura Tote</p>
+                                                <p class="font-label-sm text-on-surface-variant">Limited Edition</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-xl py-lg">
+                                        <p class="font-label-md text-primary">Amira Mansour</p>
+                                        <p class="font-label-sm text-on-surface-variant">amira.m@example.com</p>
+                                    </td>
+                                    <td class="px-xl py-lg font-label-sm text-on-surface-variant">Oct 22, 2023</td>
+                                    <td class="px-xl py-lg">
+                                        <span
+                                            class="px-sm py-xs rounded bg-secondary-container text-on-secondary-container font-label-sm flex items-center gap-1 w-fit">
+                                            <span class="w-1.5 h-1.5 bg-secondary rounded-full"></span>
+                                            Completed
+                                        </span>
+                                    </td>
+                                    <td class="px-xl py-lg font-label-md text-secondary text-left">$4,100.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Footer -->
+                <footer
+                    class="w-full py-xl border-t border-surface-variant flex flex-col md:flex-row justify-between items-center gap-md">
+                    <p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Lumière Boutique. All Rights
+                        Reserved.</p>
+                    <div class="flex gap-lg">
+                        <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline"
+                            href="#">Privacy Policy</a>
+                        <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline"
+                            href="#">Terms of Service</a>
+                        <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline"
+                            href="#">Support</a>
+                    </div>
+                </footer>
+            </div>
+        </main>
+        <!-- SideNavBar (Right Docked RTL) -->
+        <aside
+            class="hidden md:flex flex-col h-full w-64 bg-surface-container-low border-r border-surface-variant py-xl px-md gap-lg rtl docked relative">
+            <!-- Brand Logo -->
+            <div class="px-md mb-xl">
+                <span class="font-display-lg text-headline-sm text-primary tracking-tighter">LUMIÈRE</span>
+                <p class="text-label-sm text-secondary uppercase tracking-[0.2em] -mt-1">Atelier</p>
+            </div>
+            <!-- Main Nav Items -->
+            <nav class="flex flex-col gap-sm flex-1">
+                <a class="bg-secondary-container text-on-secondary-container rounded-lg px-md py-sm flex items-center gap-md group translate-x-1 duration-200"
+                    href="#">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                    <span class="font-label-md text-label-md">Dashboard</span>
+                </a>
+                <a class="text-on-surface-variant px-md py-sm flex items-center gap-md hover:bg-surface-container-highest transition-all duration-200 rounded-lg group"
+                    href="#">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span class="font-label-md text-label-md">Inventory</span>
+                </a>
+                <a class="text-on-surface-variant px-md py-sm flex items-center gap-md hover:bg-surface-container-highest transition-all duration-200 rounded-lg group"
+                    href="#">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    <span class="font-label-md text-label-md">Orders</span>
+                </a>
+                <a class="text-on-surface-variant px-md py-sm flex items-center gap-md hover:bg-surface-container-highest transition-all duration-200 rounded-lg group"
+                    href="#">
+                    <span class="material-symbols-outlined">group</span>
+                    <span class="font-label-md text-label-md">Customers</span>
+                </a>
+                <a class="text-on-surface-variant px-md py-sm flex items-center gap-md hover:bg-surface-container-highest transition-all duration-200 rounded-lg group"
+                    href="#">
+                    <span class="material-symbols-outlined">analytics</span>
+                    <span class="font-label-md text-label-md">Analytics</span>
+                </a>
+            </nav>
+            <!-- Footer Nav Items -->
+            <div class="flex flex-col gap-sm border-t border-surface-variant pt-lg">
+                <a class="text-on-surface-variant px-md py-sm flex items-center gap-md hover:bg-surface-container-highest transition-all duration-200 rounded-lg group"
+                    href="#">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="font-label-md text-label-md">Settings</span>
+                </a>
+                <a class="text-on-surface-variant px-md py-sm flex items-center gap-md hover:bg-surface-container-highest transition-all duration-200 rounded-lg group"
+                    href="#">
+                    <span class="material-symbols-outlined">help</span>
+                    <span class="font-label-md text-label-md">Support</span>
+                </a>
+            </div>
+        </aside>
+    </div>
+    <!-- Micro-interaction Script -->
+    <script>
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.98)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = '';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = '';
+            });
+        });
+
+        // Simple row hover effect enhancement
+        const tableRows = document.querySelectorAll('tbody tr');
+        tableRows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.boxShadow = 'inset 4px 0 0 #c5a059';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.boxShadow = '';
+            });
+        });
+    </script>
+</body>
+
+</html>
